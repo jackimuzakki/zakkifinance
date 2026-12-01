@@ -109,6 +109,7 @@ nav#nav{left:12px;right:12px;bottom:calc(8px + env(safe-area-inset-bottom,0px));
 nav#nav a{border-radius:22px}
 nav#nav a[aria-current=page]{color:var(--ac);background:var(--fld);box-shadow:0 2px 10px rgba(0,0,0,.10),inset 0 1px 0 var(--edge)}
 @media(min-width:820px){nav#nav{left:auto;right:auto;bottom:auto;top:16px;border-radius:26px;padding:8px}nav#nav a{border-radius:16px}main{padding-bottom:24px}}
+.wc{display:inline-block;padding:3px 10px;border-radius:99px;background:var(--fld);border:1px solid var(--edge);font-size:13px;margin:8px 6px 0 0}
 @media (prefers-reduced-transparency:reduce){.card,header,nav#nav{background:var(--sf);-webkit-backdrop-filter:none;backdrop-filter:none}}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.card,header,nav#nav{background:var(--sf)}}
 </style>
@@ -120,9 +121,9 @@ nav#nav a[aria-current=page]{color:var(--ac);background:var(--fld);box-shadow:0 
 <div class="shell"><nav id="nav" aria-label="Menu utama"><a href="#home" data-t="home" data-i="home"><span>Beranda</span></a><a href="#anggaran" data-t="anggaran" data-i="pie"><span>Anggaran</span></a><a href="#dompet" data-t="dompet" data-i="wallet"><span>Dompet</span></a><a href="#hutang" data-t="hutang" data-i="clock"><span>Hutang</span></a><a href="#atur" data-t="atur" data-i="sliders"><span>Atur</span></a></nav><main>
 <div class="tab" data-t="home">
 <section class="card hero" aria-live="polite">
-<div class="lbl">Sisa uang bulan ini</div>
-<div class="big" id="sisa">Rp 0</div>
-<div class="pair"><div><span class="lbl" data-i="arrin">Pemasukan</span><b class="in" id="tin">Rp 0</b></div><div><span class="lbl" data-i="arrout">Pengeluaran</span><b class="ot" id="tout">Rp 0</b></div><div><span class="lbl" data-i="Tabungan">Ditabung</span><b id="tsav">0%</b></div></div>
+<div class="lbl" id="slbl">Total saldo semua dompet</div>
+<div class="big" id="sisa">Rp 0</div><div id="wsum"></div>
+<div class="pair"><div><span class="lbl">Sisa bulan ini</span><b id="tsis">Rp 0</b></div><div><span class="lbl" data-i="arrin">Pemasukan</span><b class="in" id="tin">Rp 0</b></div><div><span class="lbl" data-i="arrout">Pengeluaran</span><b class="ot" id="tout">Rp 0</b></div><div><span class="lbl" data-i="Tabungan">Ditabung</span><b id="tsav">0%</b></div></div>
 <div class="flow" id="flow" role="img" aria-label="Pembagian pemasukan ke tiap kategori"></div>
 <div class="leg" id="leg"></div>
 <div class="note" id="insight"></div>
@@ -198,8 +199,8 @@ function render(){
   var ba={};S.tx.forEach(function(t){if(t.t==="out"&&t.d.slice(0,7)===m)ba[t.c]=(ba[t.c]||0)+t.a});
   var inc=0,out=0,by={};
   mt.forEach(function(t){if(t.t==="in")inc+=t.a;else if(t.t==="out"){out+=t.a;by[t.c]=(by[t.c]||0)+t.a}});
-  $("sisa").textContent=rp(inc-out);
-  $("sisa").className="big "+(inc-out<0?"ot":"");
+  var bl={};S.tx.forEach(function(t){bl[t.w]=(bl[t.w]||0)+(t.t==="in"?t.a:-t.a);if(t.t==="tf")bl[t.w2]=(bl[t.w2]||0)+t.a});var tot=S.wal.reduce(function(s,w){return s+((wf==="all"||wf===w.id)?(bl[w.id]||0):0)},0);$("sisa").textContent=rp(tot);$("tsis").textContent=rp(inc-out);$("tsis").className=inc-out<0?"ot":"";$("slbl").textContent=wf==="all"?"Total saldo semua dompet":"Saldo "+wn(wf);$("wsum").innerHTML=wf==="all"&&S.wal.length>1?S.wal.map(function(w){return'<span class="wc">'+esc(w.name)+" "+rp(bl[w.id]||0)+"</span>"}).join(""):"";
+  $("sisa").className="big "+(tot<0?"ot":"");
   $("tin").textContent=rp(inc);$("tout").textContent=rp(out);
   var sv=by["Tabungan"]||0;
   $("tsav").textContent=inc>0?Math.round(sv/inc*100)+"%":"0%";
