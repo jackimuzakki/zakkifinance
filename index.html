@@ -36,7 +36,7 @@ input[type=color]{padding:2px;width:44px;min-height:36px;flex:none;cursor:pointe
 .btn.sec{background:var(--sf);color:var(--ink);border-color:var(--ln)}.btn.sec:hover{background:var(--sf2)}
 .btn.danger{background:var(--sf);color:var(--out);border-color:var(--out)}.btn.danger:hover{background:var(--outs)}
 .btn.full{width:100%}
-.x{border:0;background:none;color:var(--mut);font-size:20px;line-height:1;width:32px;height:32px;border-radius:8px;flex:none}.x:hover{color:var(--out);background:var(--outs)}
+.x{border:0;background:none;color:var(--mut);font-size:20px;line-height:1;width:32px;height:32px;border-radius:8px;flex:none}.x:hover{color:var(--out);background:var(--outs)}.x{display:inline-grid;place-items:center}.x svg{width:17px;height:17px}.x.ed{display:none}.x.ed:hover{color:var(--ac);background:var(--acs)}.lact{display:flex;justify-content:flex-end}.lr[data-id]{cursor:pointer}.lr[data-id]:hover{background:var(--sf2)}
 .reset{background:none;border:0;color:var(--mut);text-decoration:underline;font-size:13px;padding:0}
 .chip{border:1px solid var(--ln);background:var(--sf);border-radius:99px;padding:6px 14px;font-size:13px;font-weight:600}
 .chip.pri{background:var(--ac);color:#fff;border-color:transparent}
@@ -75,7 +75,6 @@ input[type=color]{padding:2px;width:44px;min-height:36px;flex:none;cursor:pointe
 #nav a{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px;border-radius:10px;color:var(--mut);text-decoration:none;font-size:11px;font-weight:600;min-width:0}
 #nav a svg{width:22px;height:22px}
 #nav a[aria-current=page]{color:var(--ac)}
-.nb{position:absolute;top:2px;left:calc(50% + 6px);min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:var(--out);color:#fff;font-size:10.5px;font-weight:700;display:grid;place-items:center}
 .fab{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:45;width:54px;height:54px;border-radius:16px;border:0;background:var(--ac);color:#fff;display:grid;place-items:center;box-shadow:0 6px 18px rgba(16,24,40,.28)}
 .fab svg{width:26px;height:26px}
 /* KPI */
@@ -183,7 +182,8 @@ input[type=color]{padding:2px;width:44px;min-height:36px;flex:none;cursor:pointe
 .locked .app,.locked .fab,.locked #sheet,.locked #toast{display:none}
 @media(min-width:480px){.kpis{grid-template-columns:repeat(4,minmax(0,1fr))}.k-main{grid-column:auto}.k-main .kv{font-size:20px}.lsum{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(min-width:720px){
-  .lr,.lhd{grid-template-columns:34px minmax(0,1fr) 170px 150px 32px}.lr.nd{grid-template-columns:34px minmax(0,1fr) 170px 150px}
+  .lr,.lhd{grid-template-columns:34px minmax(0,1fr) 170px 150px 68px}.lr.nd{grid-template-columns:34px minmax(0,1fr) 170px 150px}
+  .x.ed{display:inline-grid}
   .lw,.dm{display:block}.mm{display:none}.lw{color:var(--mut);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .lhd{display:grid;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--mut);border-bottom:1px solid var(--ln)}.lhd span:last-child{text-align:right}.lhd span:nth-child(3){text-align:left}
   .lhd span:nth-child(4){text-align:right}
@@ -204,7 +204,6 @@ input[type=color]{padding:2px;width:44px;min-height:36px;flex:none;cursor:pointe
   #nav a:hover{background:var(--sideact);color:#fff}
   #nav a[aria-current=page]{background:var(--sideact);color:#fff}
   #nav a[aria-current=page] svg{color:var(--ac2)}
-  .nb{position:static;margin-left:auto}
   .sidefoot{display:flex;flex-direction:column;gap:2px;margin-top:auto;padding-top:14px;border-top:1px solid rgba(255,255,255,.08)}
   .sidefoot a,.sidefoot button{display:flex;align-items:center;gap:12px;padding:9px 12px;border:0;background:none;color:var(--sideink);text-decoration:none;border-radius:10px;font-size:14px;font-weight:600;text-align:left}
   .sidefoot a svg,.sidefoot button svg{width:20px;height:20px}
@@ -232,11 +231,11 @@ input[type=color]{padding:2px;width:44px;min-height:36px;flex:none;cursor:pointe
 <aside class="side">
 <div class="brand"><span class="logo" data-i="wallet"></span>Catatan Keuangan</div>
 <nav id="nav" aria-label="Menu utama">
-<a href="#ringkasan" data-t="ringkasan" data-i="dash"><span>Ringkasan</span><b class="nb" hidden></b></a>
-<a href="#transaksi" data-t="transaksi" data-i="list"><span>Transaksi</span><b class="nb" hidden></b></a>
-<a href="#anggaran" data-t="anggaran" data-i="pie"><span>Anggaran</span><b class="nb" hidden></b></a>
-<a href="#dompet" data-t="dompet" data-i="wallet"><span>Dompet</span><b class="nb" hidden></b></a>
-<a href="#hutang" data-t="hutang" data-i="clock"><span>Hutang</span><b class="nb" hidden></b></a>
+<a href="#ringkasan" data-t="ringkasan" data-i="dash"><span>Ringkasan</span></a>
+<a href="#transaksi" data-t="transaksi" data-i="list"><span>Transaksi</span></a>
+<a href="#anggaran" data-t="anggaran" data-i="pie"><span>Anggaran</span></a>
+<a href="#dompet" data-t="dompet" data-i="wallet"><span>Dompet</span></a>
+<a href="#hutang" data-t="hutang" data-i="clock"><span>Hutang</span></a>
 </nav>
 <div class="sidefoot">
 <div class="whoc"><span class="av" id="av">?</span><span id="who2"></span></div>
@@ -289,6 +288,7 @@ input[type=color]{padding:2px;width:44px;min-height:36px;flex:none;cursor:pointe
 <select id="cf" aria-label="Filter kategori"></select>
 <div class="segc"><button type="button" id="allm" aria-pressed="false">Semua bulan</button></div>
 </div>
+<p class="note lhint" style="margin:0 0 8px">Klik atau ketuk transaksi untuk mengubahnya.</p>
 <div class="card lbox"><div class="lhd"><span></span><span>Keterangan</span><span>Dompet</span><span>Jumlah</span><span></span></div><div id="list"></div></div>
 </div>
 
@@ -366,9 +366,10 @@ input[type=color]{padding:2px;width:44px;min-height:36px;flex:none;cursor:pointe
 
 <div id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="sht"><div class="sp">
 <div class="sph"><h2 id="sht">Catat transaksi</h2><button type="button" class="x" id="shx" aria-label="Tutup">×</button></div>
-<div class="seg"><label><input type="radio" name="tp" value="out" checked><span>Pengeluaran</span></label><label><input type="radio" name="tp" value="in"><span>Pemasukan</span></label></div>
+<div class="seg" id="tpseg"><label><input type="radio" name="tp" value="out" checked><span>Pengeluaran</span></label><label><input type="radio" name="tp" value="in"><span>Pemasukan</span></label></div>
 <label class="amtbox"><span>Rp</span><input id="amt" inputmode="numeric" placeholder="0" aria-label="Jumlah" autocomplete="off"></label>
-<div class="f2"><label class="fld"><span>Kategori</span><select id="cat"></select></label><label class="fld"><span>Dompet</span><select id="wl"></select></label></div>
+<div class="f2"><label class="fld" id="catf"><span>Kategori</span><select id="cat"></select></label><label class="fld"><span id="wll">Dompet</span><select id="wl"></select></label></div>
+<label class="fld" id="w2f" hidden style="margin-bottom:12px"><span>Ke dompet</span><select id="wl2"></select></label>
 <div class="f2"><label class="fld"><span>Tanggal</span><input type="date" id="dt"></label><label class="fld"><span>Catatan</span><input id="nt" placeholder="Opsional" autocomplete="off"></label></div>
 <div class="err" id="err" role="alert"></div>
 <div class="spa"><button type="button" class="btn sec" id="shc">Batal</button><button type="button" class="btn" id="add">Simpan</button></div>
@@ -421,7 +422,7 @@ function amt(t){
   return'<span class="am n">'+rp(t.a)+"</span>"}
 function lrow(t,del){
   var ttl=t.n||(t.t==="tf"?"Pindah saldo":t.c),sub=t.n&&t.t!=="tf"?t.c:"";
-  return'<div class="lr'+(del?"":" nd")+'">'+badge(t)+'<div class="ld"><b>'+esc(ttl)+'</b><small><span class="dm">'+esc(sub)+'</span><span class="mm">'+esc((sub?sub+" · ":"")+wtxt(t))+'</span></small></div><span class="lw">'+esc(wtxt(t))+"</span>"+amt(t)+(del?'<button type="button" class="x" data-x="'+t.id+'" aria-label="Hapus transaksi">×</button>':"")+"</div>"}
+  return'<div class="lr'+(del?"":" nd")+'" data-id="'+t.id+'">'+badge(t)+'<div class="ld"><b>'+esc(ttl)+'</b><small><span class="dm">'+esc(sub)+'</span><span class="mm">'+esc((sub?sub+" · ":"")+wtxt(t))+'</span></small></div><span class="lw">'+esc(wtxt(t))+"</span>"+amt(t)+(del?'<span class="lact"><button type="button" class="x ed" data-e="'+t.id+'" aria-label="Ubah transaksi">'+ic("edit")+'</button><button type="button" class="x" data-x="'+t.id+'" aria-label="Hapus transaksi">×</button></span>':"")+"</div>"}
 function delta(c,p,upGood){
   if(!c&&!p)return"Belum ada data";
   if(!p)return"Bulan lalu belum ada data";
@@ -439,7 +440,6 @@ function getAlerts(m){
     else if(due){var n=Math.round((new Date(due+"T00:00:00")-new Date(td+"T00:00:00"))/864e5);if(n<=7)L.push({s:1,p:"hutang",t:who+(n<=0?" hari ini":n===1?" besok":" dalam "+n+" hari"),d:rp(nom)+", jatuh tempo "+fmtD(due)+"."})}});
   S.wal.forEach(function(w){if((b[w.id]||0)<0)L.push({s:2,p:"dompet",t:"Saldo "+w.name+" minus",d:rp(b[w.id])+". Periksa transaksi atau pindahkan saldo."})});
   L.sort(function(x,y){return y.s-x.s});return L}
-function navB(A){document.querySelectorAll("#nav a").forEach(function(a){var n=A.filter(function(x){return x.p===a.dataset.t}).length,b=a.querySelector(".nb");if(b){b.hidden=!n;b.textContent=n}})}
 function drawFlow(m){
   var el=$("flowc");if(!el)return;
   var D=[],i,cnt=0,ai=0,ao=0;
@@ -519,7 +519,7 @@ function rWallets(m){
 function rCats(){var h="";[["out","Pengeluaran",OUT],["in","Pemasukan",INC]].forEach(function(g){h+='<div class="sh">'+g[1]+"</div>"+g[2].map(function(c,i){return'<div class="mg"><span class="bd sm" style="--c:'+c[1]+'">'+ic(c[0])+"</span><span>"+esc(c[0])+'</span><input type="color" data-cc="'+g[0]+i+'" value="'+c[1]+'" aria-label="Warna '+esc(c[0])+'">'+(c[0]==="Tabungan"&&g[0]==="out"?'<span style="width:32px;flex:none"></span>':'<button type="button" class="x" data-cd="'+g[0]+i+'" aria-label="Hapus kategori '+esc(c[0])+'">×</button>')+"</div>"}).join("")});$("clist").innerHTML=h}
 function render(){
   var m=curM();$("bln").value=m;$("mlbl").textContent=mlabel(m);
-  rOverview(m);rLedger(m);rBudget(m);rWallets(m);rCats();dbt();navB(getAlerts(m))}
+  rOverview(m);rLedger(m);rBudget(m);rWallets(m);rCats();dbt()}
 var wn=function(id){var w=S.wal.filter(function(x){return x.id===id})[0];return w?w.name:"Dompet dihapus"};
 function opts(el,list,v){el.innerHTML=list.map(function(x){return'<option value="'+x[0]+'">'+esc(x[1])+"</option>"}).join("");if(list.some(function(x){return x[0]===v}))el.value=v}
 function fillWal(){var l=S.wal.map(function(w){return[w.id,w.name]});opts($("wl"),l,$("wl").value);opts($("wf"),[["all","Semua dompet"]].concat(l),wf);opts($("tfa"),l.map(function(x){return[x[0],x[1]]}),$("tfa").value);opts($("tfb"),l.map(function(x){return[x[0],x[1]]}),$("tfb").value);if($("tfa").value===$("tfb").value&&l.length>1)$("tfb").value=l.filter(function(x){return x[0]!==$("tfa").value})[0][0]}
@@ -572,7 +572,7 @@ var P={lock:'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4
  Makan:'<path d="M5 3v8a2 2 0 0 0 2 2v8M9 3v8a2 2 0 0 1-2 2M17 3c-2 2-3 5-3 8h3v10"/>',Transport:'<rect x="4" y="4" width="16" height="13" rx="2"/><path d="M4 11h16M7 20v-3M17 20v-3"/><circle cx="8" cy="14" r=".6"/><circle cx="16" cy="14" r=".6"/>',Tagihan:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',Belanja:'<path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>',Hiburan:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/>',Kesehatan:'<path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.5A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z"/>',Tabungan:'<ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3 3 7 3s7-1.3 7-3v-6"/>',Gaji:'<rect x="3" y="7" width="18" height="10" rx="2"/><circle cx="12" cy="12" r="2.5"/>',Bonus:'<rect x="4" y="9" width="16" height="11" rx="1"/><path d="M12 9v11M4 13h16M12 9c-3 0-4-4-1.5-4S12 9 12 9zM12 9c3 0 4-4 1.5-4S12 9 12 9z"/>',Usaha:'<path d="M4 9l1-5h14l1 5M4 9v11h16V9M4 9a3 3 0 0 0 5 0 3 3 0 0 0 6 0 3 3 0 0 0 5 0"/>'};
 function ic(n){return'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(P[n]||P.tag)+"</svg>"}
 function badge(t){var c=t.t==="in"?"var(--inc)":t.t==="tf"?"var(--mut)":col(t.c);return'<span class="bd" style="--c:'+c+'">'+ic(t.t==="tf"?"swap":t.c)+"</span>"}
-Object.assign(P,{dash:'<rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/>',gear:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',left:'<path d="M15 6l-6 6 6 6"/>',right:'<path d="M9 6l6 6-6 6"/>',search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',check:'<circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.5"/>',alert:'<path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.01"/>'});
+Object.assign(P,{edit:'<path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>',dash:'<rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/>',gear:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',left:'<path d="M15 6l-6 6 6 6"/>',right:'<path d="M9 6l6 6-6 6"/>',search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',check:'<circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.5"/>',alert:'<path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.01"/>'});
 var TABS=["ringkasan","transaksi","anggaran","dompet","hutang","atur"],TT={ringkasan:"Ringkasan",transaksi:"Transaksi",anggaran:"Anggaran",dompet:"Dompet",hutang:"Hutang & piutang",atur:"Pengaturan"};
 function go(t){if(TABS.indexOf(t)<0)t="ringkasan";
   document.querySelectorAll(".tab").forEach(function(e){e.classList.toggle("on",e.dataset.t===t)});
@@ -584,9 +584,20 @@ window.addEventListener("hashchange",function(){go(location.hash.slice(1))});
 function initUI(){document.querySelectorAll("[data-i]").forEach(function(e){e.insertAdjacentHTML("afterbegin",ic(e.dataset.i))});go(location.hash.slice(1))}
 var tmr=0,lastF=null;
 function toast(msg,lbl,fn){var t=$("toast");t.innerHTML="";var s=document.createElement("span");s.textContent=msg;t.appendChild(s);if(lbl){var b=document.createElement("button");b.type="button";b.textContent=lbl;b.onclick=function(){t.hidden=true;fn()};t.appendChild(b)}t.hidden=false;clearTimeout(tmr);tmr=setTimeout(function(){t.hidden=true},lbl?6000:2400)}
-function openSheet(){lastF=document.activeElement;fillWal();fillCats();$("dt").value=today();if(wf!=="all")$("wl").value=wf;$("err").textContent="";$("sheet").hidden=false;document.body.style.overflow="hidden";setTimeout(function(){$("amt").focus()},30)}
+var editId=null;
+function editById(id){var t=S.tx.filter(function(z){return String(z.id)===String(id)})[0];if(t)openSheet(t)}
+function openSheet(t){lastF=document.activeElement;$("toast").hidden=true;editId=t?t.id:null;var tf=!!(t&&t.t==="tf");
+  document.querySelector("input[name=tp][value="+(t&&!tf?t.t:"out")+"]").checked=true;
+  fillWal();fillCats();
+  opts($("wl2"),S.wal.map(function(w){return[w.id,w.name]}),t&&t.w2?t.w2:"");
+  $("tpseg").hidden=tf;$("catf").hidden=tf;$("w2f").hidden=!tf;$("wll").textContent=tf?"Dari dompet":"Dompet";
+  $("sht").textContent=t?(tf?"Ubah pindah saldo":"Ubah transaksi"):"Catat transaksi";$("add").textContent=t?"Simpan perubahan":"Simpan";
+  if(t){$("amt").value=t.a.toLocaleString("id-ID");$("dt").value=t.d;$("nt").value=t.n||"";$("wl").value=t.w;
+    if(!tf){if(![].some.call($("cat").options,function(o){return o.value===t.c}))$("cat").insertAdjacentHTML("beforeend","<option>"+esc(t.c)+"</option>");$("cat").value=t.c}}
+  else{$("amt").value="";$("nt").value="";$("dt").value=today();if(wf!=="all")$("wl").value=wf}
+  $("err").textContent="";$("sheet").hidden=false;document.body.style.overflow="hidden";setTimeout(function(){$("amt").focus()},30)}
 function closeSheet(){$("sheet").hidden=true;document.body.style.overflow="";if(lastF&&lastF.focus){try{lastF.focus()}catch(e){}}}
-$("fab").addEventListener("click",openSheet);$("newtx").addEventListener("click",openSheet);
+$("fab").addEventListener("click",function(){openSheet()});$("newtx").addEventListener("click",function(){openSheet()});
 $("shx").addEventListener("click",closeSheet);$("shc").addEventListener("click",closeSheet);
 $("sheet").addEventListener("click",function(e){if(e.target===this)closeSheet()});
 $("sheet").addEventListener("keydown",function(e){
@@ -602,6 +613,10 @@ $("add").addEventListener("click",function(){
   if(!$("dt").value){$("err").textContent="Pilih tanggal transaksi.";return}
   if(!$("cat").value){$("err").textContent="Pilih kategori.";return}
   $("err").textContent="";
+  if(editId!==null){var tx=S.tx.filter(function(z){return z.id===editId})[0];if(!tx){closeSheet();return}
+    if(tx.t==="tf"){var w2=$("wl2").value;if(w2===$("wl").value){$("err").textContent="Pilih dua dompet yang berbeda.";return}tx.w2=w2}else{tx.t=type();tx.c=$("cat").value}
+    tx.a=a;tx.d=$("dt").value;tx.n=cl($("nt").value.trim());tx.w=$("wl").value;
+    save();$("bln").value=tx.d.slice(0,7);closeSheet();render();toast("Perubahan disimpan");return}
   S.tx.push({id:Date.now(),t:type(),a:a,c:$("cat").value,d:$("dt").value,n:cl($("nt").value.trim()),w:$("wl").value});
   save();$("bln").value=$("dt").value.slice(0,7);$("amt").value="";$("nt").value="";closeSheet();render();toast("Transaksi tersimpan")});
 $("mp").addEventListener("click",function(){$("bln").value=addMo(curM(),-1);render()});
@@ -667,10 +682,11 @@ $("gt").addEventListener("change",function(){S.goal.target=num(this.value);save(
 $("rst").addEventListener("click",function(){if($("rst").dataset.s){S.tx=[];S.debt=[];S.bud={};S.goal={name:"",target:0};save();$("gn").value="";$("gt").value="";$("rst").textContent="Hapus semua data";delete $("rst").dataset.s;render()}else{$("rst").dataset.s=1;$("rst").textContent="Klik sekali lagi untuk menghapus semua data";}});
 $("list").addEventListener("click",function(e){
   if(e.target.closest("#more")){lim+=100;rLedger(curM());return}
-  var x=e.target.closest("[data-x]");if(!x)return;
+  var x=e.target.closest("[data-x]");if(!x){var r=e.target.closest(".lr");if(r)editById(r.dataset.id);return}
   var idx=-1;S.tx.forEach(function(t,i){if(String(t.id)===x.dataset.x)idx=i});if(idx<0)return;
   var rm=S.tx.splice(idx,1)[0];save();render();
   toast("Transaksi dihapus","Batalkan",function(){S.tx.push(rm);save();render()})});
+$("recent").addEventListener("click",function(e){var r=e.target.closest(".lr");if(r)editById(r.dataset.id)});
 initUI();
 </script>
 </body>
