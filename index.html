@@ -28,6 +28,9 @@ input::placeholder,textarea::placeholder{color:var(--mut);opacity:.75}
 input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
 input[type=color]{padding:2px;width:44px;min-height:36px;flex:none;cursor:pointer}
 .fld{display:flex;flex-direction:column;gap:5px;min-width:0}.fld>span{font-size:12.5px;font-weight:600;color:var(--mut)}
+.pkf{margin-bottom:14px}.pkh{position:absolute;width:1px;height:1px;min-height:0;padding:0;border:0;opacity:0;pointer-events:none}
+.pk{display:flex;flex-wrap:wrap;gap:8px}.pk button{min-height:38px;padding:6px 14px;border:1px solid var(--ln);background:var(--sf);border-radius:99px;font-size:13.5px;font-weight:600;color:var(--ink)}
+.pk button:hover{background:var(--sf2)}.pk button[aria-checked=true]{background:var(--acs);border-color:var(--ac);color:var(--ac2)}
 .f2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
 .err{color:var(--out);font-size:13px;min-height:0}.err:empty{display:none}
 .note{color:var(--mut);font-size:13px;margin-top:8px}
@@ -385,8 +388,9 @@ input[type=color]{padding:2px;width:44px;min-height:36px;flex:none;cursor:pointe
 <div class="sph"><h2 id="sht">Catat transaksi</h2><button type="button" class="x" id="shx" aria-label="Tutup">×</button></div>
 <div class="seg" id="tpseg"><label><input type="radio" name="tp" value="out" checked><span>Pengeluaran</span></label><label><input type="radio" name="tp" value="in"><span>Pemasukan</span></label></div>
 <label class="amtbox"><span>Rp</span><input id="amt" inputmode="numeric" placeholder="0" aria-label="Jumlah" autocomplete="off"></label>
-<div class="f2"><label class="fld" id="catf"><span>Kategori</span><select id="cat"></select></label><label class="fld"><span id="wll">Dompet</span><select id="wl"></select></label></div>
-<label class="fld" id="w2f" hidden style="margin-bottom:12px"><span>Ke dompet</span><select id="wl2"></select></label>
+<div class="fld pkf" id="catf"><span id="catl_">Kategori</span><select id="cat" class="pkh" tabindex="-1" aria-hidden="true"></select><div class="pk" id="cat_p" role="radiogroup" aria-labelledby="catl_"></div></div>
+<div class="fld pkf"><span id="wll">Dompet</span><select id="wl" class="pkh" tabindex="-1" aria-hidden="true"></select><div class="pk" id="wl_p" role="radiogroup" aria-labelledby="wll"></div></div>
+<div class="fld pkf" id="w2f" hidden><span id="w2l">Ke dompet</span><select id="wl2" class="pkh" tabindex="-1" aria-hidden="true"></select><div class="pk" id="wl2_p" role="radiogroup" aria-labelledby="w2l"></div></div>
 <div class="f2"><label class="fld"><span>Tanggal</span><input type="date" id="dt"></label><label class="fld"><span>Catatan</span><input id="nt" placeholder="Opsional" autocomplete="off"></label></div>
 <div class="err" id="err" role="alert"></div>
 <div class="spa"><button type="button" class="btn sec" id="shc">Batal</button><button type="button" class="btn" id="add">Simpan</button></div>
@@ -413,6 +417,8 @@ var flt="all";
 $("bln").value=today().slice(0,7);$("dt").value=today();$("tfd").value=today();
 
 function type(){return document.querySelector("input[name=tp]:checked").value}
+function pk(id){var sel=$(id),box=$(id+"_p");if(!sel||!box)return;box.innerHTML=[].map.call(sel.options,function(o){return'<button type="button" role="radio" aria-checked="'+(o.value===sel.value)+'" data-v="'+esc(o.value)+'">'+esc(o.text)+"</button>"}).join("")}
+function pkAll(){pk("cat");pk("wl");pk("wl2")}
 function fillCats(){var l=type()==="out"?OUT.map(function(o){return o[0]}):INC.map(function(o){return o[0]});$("cat").innerHTML=l.map(function(c){return"<option>"+c+"</option>"}).join("")}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 var MN=["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"],MS=["Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agu","Sep","Okt","Nov","Des"];
@@ -613,19 +619,19 @@ function openSheet(t){lastF=document.activeElement;$("toast").hidden=true;editId
   if(t){$("amt").value=t.a.toLocaleString("id-ID");$("dt").value=t.d;$("nt").value=t.n||"";$("wl").value=t.w;
     if(!tf){if(![].some.call($("cat").options,function(o){return o.value===t.c}))$("cat").insertAdjacentHTML("beforeend","<option>"+esc(t.c)+"</option>");$("cat").value=t.c}}
   else{$("amt").value="";$("nt").value="";$("dt").value=today();if(wf!=="all")$("wl").value=wf}
-  $("err").textContent="";$("sheet").hidden=false;document.body.style.overflow="hidden";setTimeout(function(){$("amt").focus()},30)}
+  $("err").textContent="";pkAll();$("sheet").hidden=false;document.body.style.overflow="hidden";setTimeout(function(){$("amt").focus()},30)}
 function closeSheet(){$("sheet").hidden=true;document.body.style.overflow="";if(lastF&&lastF.focus){try{lastF.focus()}catch(e){}}}
 $("fab").addEventListener("click",function(){openSheet()});
 $("qg").addEventListener("click",function(e){var b=e.target.closest("[data-q]");if(!b)return;var q=QK[+b.dataset.q];openSheet();
   document.querySelector("input[name=tp][value=out]").checked=true;document.querySelector("input[name=tp][value=out]").dispatchEvent(new Event("change",{bubbles:true}));
-  var o=[].filter.call($("cat").options,function(x){return x.value===q[2]})[0];if(o)$("cat").value=q[2];$("nt").value=q[0]});$("newtx").addEventListener("click",function(){openSheet()});
+  var o=[].filter.call($("cat").options,function(x){return x.value===q[2]})[0];if(o)$("cat").value=q[2];$("nt").value=q[0];pk("cat")});$("newtx").addEventListener("click",function(){openSheet()});
 $("shx").addEventListener("click",closeSheet);$("shc").addEventListener("click",closeSheet);
 $("sheet").addEventListener("click",function(e){if(e.target===this)closeSheet()});
 $("sheet").addEventListener("keydown",function(e){
   if(e.key==="Escape"){closeSheet();return}
   if(e.key==="Enter"&&e.target.tagName==="INPUT"&&e.target.type!=="radio"){e.preventDefault();$("add").click();return}
   if(e.key!=="Tab")return;
-  var f=[].slice.call($("sheet").querySelectorAll("button,input,select")).filter(function(x){return!x.disabled});
+  var f=[].slice.call($("sheet").querySelectorAll("button,input,select")).filter(function(x){return!x.disabled&&!x.classList.contains("pkh")});
   if(!f.length)return;var a=f[0],z=f[f.length-1];
   if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}});
 $("add").addEventListener("click",function(){
@@ -693,7 +699,8 @@ $("wlist").addEventListener("click",function(e){var b=e.target.closest("[data-wd
 $("cadd").addEventListener("click",function(){var n=$("cnm").value.replace(/[<>&"']/g,"").trim(),k=$("ctp").value,L=k==="out"?OUT:INC;if(!n){$("cerr").textContent="Isi nama kategori.";return}if(L.some(function(c){return c[0].toLowerCase()===n.toLowerCase()})){$("cerr").textContent="Kategori itu sudah ada.";return}$("cerr").textContent="";L.push([n,$("ccl").value]);$("cnm").value="";save();fillCats();render()});
 $("clist").addEventListener("click",function(e){var b=e.target.closest("[data-cd]");if(!b)return;var m=b.dataset.cd.match(/^(out|in)(\d+)$/),L=m[1]==="out"?OUT:INC,nm=L[+m[2]][0];if(S.tx.some(function(t){return t.t===m[1]&&t.c===nm})){$("cerr").textContent="Kategori "+nm+" masih dipakai transaksi. Hapus atau pindahkan transaksinya dulu.";return}$("cerr").textContent="";L.splice(+m[2],1);if(m[1]==="out")delete S.bud[nm];save();fillCats();render()});
 $("clist").addEventListener("change",function(e){var k=e.target.dataset.cc;if(!k)return;var m=k.match(/^(out|in)(\d+)$/),L=m[1]==="out"?OUT:INC;L[+m[2]][1]=e.target.value;save();render()});
-document.querySelectorAll("input[name=tp]").forEach(function(e){e.addEventListener("change",fillCats)});
+document.querySelectorAll("input[name=tp]").forEach(function(e){e.addEventListener("change",function(){fillCats();pk("cat")})});
+$("sheet").addEventListener("click",function(e){var b=e.target.closest(".pk button");if(!b)return;var id=b.parentNode.id.slice(0,-2);$(id).value=b.dataset.v;$(id).dispatchEvent(new Event("change",{bubbles:true}));pk(id)});
 $("bln").addEventListener("change",render);
 $("amt").addEventListener("input",function(){var n=num(this.value);this.value=n?n.toLocaleString("id-ID"):""});
 $("buds").addEventListener("change",function(e){var c=e.target.dataset.b;if(!c)return;var n=num(e.target.value);if(n)S.bud[c]=n;else delete S.bud[c];save();render()});
