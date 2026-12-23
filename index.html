@@ -31,6 +31,8 @@ input[type=color]{padding:2px;width:44px;min-height:36px;flex:none;cursor:pointe
 .pkf{margin-bottom:14px}.pkh{position:absolute;width:1px;height:1px;min-height:0;padding:0;border:0;opacity:0;pointer-events:none}
 .pk{display:flex;flex-wrap:wrap;gap:8px}.pk button{min-height:38px;padding:6px 14px;border:1px solid var(--ln);background:var(--sf);border-radius:99px;font-size:13.5px;font-weight:600;color:var(--ink)}
 .pk button:hover{background:var(--sf2)}.pk button[aria-checked=true]{background:var(--acs);border-color:var(--ac);color:var(--ac2)}
+.rr{display:flex;gap:10px;align-items:flex-start;padding:8px 0;cursor:pointer}.rr input{width:auto;min-height:0;margin-top:4px;flex:none}.rr small{display:block;color:var(--mut);font-size:12.5px}
+.rs2{margin-top:14px}.rs2>b,.rs2 .fld>b{font-size:13.5px}
 .f2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
 .err{color:var(--out);font-size:13px;min-height:0}.err:empty{display:none}
 .note{color:var(--mut);font-size:13px;margin-top:8px}
@@ -371,7 +373,17 @@ input[type=color]{padding:2px;width:44px;min-height:36px;flex:none;cursor:pointe
 <section class="card pad"><div class="ch"><h2>Cadangan dan pindah data</h2></div>
 <textarea id="bkt" rows="4" placeholder="Teks data muncul di sini setelah Ekspor. Untuk Impor, tempel teks data di sini." aria-label="Teks data"></textarea>
 <div class="spa" style="margin-top:10px"><button type="button" class="btn" id="bkx">Ekspor data</button><button type="button" class="btn sec" id="bki">Impor data</button></div><div class="note" id="bkm"></div>
-<p class="note">Teks hasil ekspor tidak terenkripsi. Simpan di tempat yang aman.</p></section>
+<div class="spa" style="margin-top:10px"><button type="button" class="btn" id="bkd">Simpan file cadangan</button><button type="button" class="btn sec" id="bkf_b">Buka file cadangan</button><input type="file" id="bkf" accept=".json,application/json" hidden></div>
+<p class="note">File dan teks hasil ekspor tidak terenkripsi. Simpan di tempat yang aman.</p></section>
+<section class="card pad"><div class="ch"><h2>Mulai dari nol</h2></div><p class="note" style="margin:0">Hapus catatan lalu mulai lagi dengan lembar kosong. Akun dan PIN tidak berubah.</p>
+<div class="spa" style="margin-top:12px"><button type="button" class="btn danger" id="rsb" aria-expanded="false" aria-controls="rsp">Reset catatan</button></div>
+<div id="rsp" hidden style="margin-top:14px;border-top:1px solid var(--ln2);padding-top:14px">
+<div role="radiogroup" aria-label="Yang dihapus"><label class="rr"><input type="radio" name="rsm" value="n" checked><span><b>Hapus catatan saja</b><small>Transaksi, hutang, anggaran, dan target. Kategori dan dompet tetap.</small></span></label>
+<label class="rr"><input type="radio" name="rsm" value="a"><span><b>Hapus semuanya</b><small>Termasuk kategori dan dompet, kembali ke pengaturan awal.</small></span></label></div>
+<div class="rs2"><b>1. Simpan cadangan dulu</b><div class="spa" style="margin-top:8px"><button type="button" class="btn sec" id="rsk">Simpan file cadangan</button></div><div class="note" id="rsks"></div>
+<label class="rr" style="padding-bottom:0"><input type="checkbox" id="rsskip"><span>Lewati cadangan, saya tidak membutuhkannya</span></label></div>
+<div class="rs2"><label class="fld"><b>2. Ketik HAPUS untuk melanjutkan</b><input id="rsc" autocomplete="off" placeholder="HAPUS"></label></div>
+<div class="spa" style="margin-top:12px"><button type="button" class="btn danger" id="rsd" disabled>Hapus sekarang</button><button type="button" class="btn sec" id="rsx">Batal</button></div></div></section>
 <section class="card pad"><div class="ch"><h2>Hapus data</h2></div><p class="note" style="margin:0 0 12px">Menghapus semua transaksi, batas pengeluaran, target tabungan, dan catatan hutang. Dompet dan kategori tetap ada.</p><button type="button" class="btn danger" id="rst">Hapus semua data</button></section>
 </div>
 </div>
@@ -688,6 +700,25 @@ $("lf").addEventListener("submit",function(e){e.preventDefault();var u=cl($("lu"
   derive(p,sl).then(function(k){return openBlob(LK,k).then(function(o){KEY=k;SALT=sl;UNAME=LK.u;S=clean(o);enter()})}).catch(function(){fail()})});
 $("lfg").addEventListener("click",function(){if(!this.dataset.s){this.dataset.s=1;this.textContent="Klik lagi untuk menghapus semua data dan mengatur ulang";$("lerr").textContent="Ini menghapus semua catatan di perangkat ini secara permanen.";return}try{localStorage.removeItem("keu_lock");localStorage.removeItem("keu1")}catch(x){}location.reload()});
 $("lkg").addEventListener("click",function(){location.reload()});
+function dlBackup(){var j=JSON.stringify(S),nm="catatan-keuangan-"+today()+".json";$("bkt").value=j;
+  try{var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([j],{type:"application/json"}));a.download=nm;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},1500);return nm}catch(e){return""}}
+function applyState(){OUT=S.out;INC=S.inc;wf="all";$("gn").value=S.goal.name||"";$("gt").value=S.goal.target?S.goal.target.toLocaleString("id-ID"):"";fillWal();fillCats();render();save()}
+var rsBk=false;
+function rsChk(){$("rsd").disabled=!($("rsc").value.trim().toUpperCase()==="HAPUS"&&(rsBk||$("rsskip").checked))}
+function rsClose(){$("rsp").hidden=true;$("rsb").setAttribute("aria-expanded","false");$("rsc").value="";$("rsskip").checked=false;$("rsks").textContent="";rsBk=false;rsChk()}
+$("bkd").addEventListener("click",function(){var n=dlBackup();$("bkm").textContent=n?"File cadangan disimpan: "+n+". Cek folder Unduhan.":"File tidak bisa diunduh di sini. Salin teks yang muncul di kotak."});
+$("bkf_b").addEventListener("click",function(){$("bkf").click()});
+$("bkf").addEventListener("change",function(){var f=this.files[0];if(!f)return;var rd=new FileReader();rd.onload=function(){$("bkt").value=String(rd.result||"");$("bkm").textContent="File dibaca. Klik Impor data untuk memakainya."};rd.readAsText(f);this.value=""});
+$("rsb").addEventListener("click",function(){var h=$("rsp").hidden;if(h){$("rsp").hidden=false;this.setAttribute("aria-expanded","true")}else rsClose()});
+$("rsx").addEventListener("click",rsClose);
+$("rsk").addEventListener("click",function(){var n=dlBackup();rsBk=true;$("rsks").textContent=n?"Cadangan tersimpan: "+n+". Cek folder Unduhan.":"Unduhan diblokir. Salin teks di bagian Cadangan dan pindah data di atas, lalu centang Lewati cadangan.";if(!n)rsBk=false;rsChk()});
+$("rsc").addEventListener("input",rsChk);$("rsskip").addEventListener("change",rsChk);
+$("rsd").addEventListener("click",function(){if($("rsd").disabled)return;var snap=JSON.parse(JSON.stringify(S)),all=document.querySelector("input[name=rsm]:checked").value==="a";
+  S.tx=[];S.debt=[];S.bud={};S.goal={name:"",target:0};
+  if(all){S.wal=[{id:"w1",name:"Tunai"},{id:"w2",name:"Rekening bank"}];S.out=[["Makan","#C23B5A"],["Transport","#E0892B"],["Tagihan","#7C5CE0"],["Belanja","#B24CA8"],["Hiburan","#1BA3B8"],["Kesehatan","#3AA66E"],["Tabungan","#2D6CDF"],["Lainnya","#8A9690"]];S.inc=[["Gaji","#17795E"],["Bonus","#3AA66E"],["Usaha","#1BA3B8"],["Lainnya","#8A9690"]]}
+  applyState();rsClose();go("ringkasan");
+  toast("Catatan dihapus. Kamu mulai dari nol.","Urungkan",function(){S=snap;applyState();toast("Catatan dikembalikan")})});
+
 $("npg").addEventListener("click",function(){var p=$("np").value,m=$("nperr");if(!/^\d{4,12}$/.test(p)){m.textContent="PIN baru harus berupa 4 sampai 12 angka.";return}if(p!==$("np2").value){m.textContent="Ulangi PIN baru dengan sama persis.";return}var salt=crypto.getRandomValues(new Uint8Array(16));derive(p,salt).then(function(k){KEY=k;SALT=salt;return sealNow()}).then(function(t){localStorage.setItem("keu_lock",t);LK=JSON.parse(t);$("np").value="";$("np2").value="";m.textContent="PIN berhasil diganti."}).catch(function(){m.textContent="Gagal mengganti PIN."})});
 lockUI();$("lu").focus();
 $("tfg").addEventListener("click",function(){var a=num($("tfm").value),f=$("tfa").value,t=$("tfb").value,e=$("tferr");if(S.wal.length<2){e.textContent="Tambahkan dompet kedua dulu di kartu Dompet dan rekening.";return}if(f===t){e.textContent="Pilih dua dompet yang berbeda.";return}if(!a){e.textContent="Isi jumlah dengan angka lebih dari 0.";return}e.textContent="";S.tx.push({id:Date.now(),t:"tf",a:a,c:"Pindah saldo",d:$("tfd").value||today(),n:$("tfn").value.replace(/[<>&"']/g,"").trim(),w:f,w2:t});$("tfm").value="";$("tfn").value="";save();$("bln").value=($("tfd").value||today()).slice(0,7);render()});
