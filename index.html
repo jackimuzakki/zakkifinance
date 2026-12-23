@@ -290,9 +290,9 @@ input[type=color]{padding:2px;width:44px;min-height:36px;flex:none;cursor:pointe
 <a href="#transaksi" data-t="transaksi" data-i="list"><span>Transaksi</span></a>
 <button type="button" class="fab" id="fab" aria-label="Catat transaksi" data-i="plus"></button>
 <div class="ng">Harta dan hutang</div>
-<a href="#barang" data-t="barang" data-i="box"><span>Barang</span></a>
+<a href="#hutang" data-t="hutang" data-i="clock"><span>Hutang</span></a>
 <a class="dk" href="#dompet" data-t="dompet" data-i="wallet"><span>Dompet</span></a>
-<a class="dk" href="#hutang" data-t="hutang" data-i="clock"><span>Hutang</span></a>
+<a class="dk" href="#barang" data-t="barang" data-i="box"><span>Barang</span></a>
 <div class="ng">Rencana</div>
 <a class="dk" href="#anggaran" data-t="anggaran" data-i="pie"><span>Anggaran</span></a>
 <a class="mo" href="#lainnya" data-t="lainnya" data-i="more"><span>Lainnya</span></a>
@@ -410,7 +410,7 @@ input[type=color]{padding:2px;width:44px;min-height:36px;flex:none;cursor:pointe
 <div class="tab" data-t="lainnya">
 <div class="card mlist">
 <a class="mrow" href="#dompet" data-t="dompet"><span class="bd" style="background:#B3243C;color:#fff" data-i="wallet"></span><span class="mt"><b>Dompet</b><small id="mv1"></small></span><span class="mc" data-i="right"></span></a>
-<a class="mrow" href="#hutang" data-t="hutang"><span class="bd" style="background:#1F4FA3;color:#fff" data-i="clock"></span><span class="mt"><b>Hutang dan piutang</b><small id="mv2"></small></span><span class="mc" data-i="right"></span></a>
+<a class="mrow" href="#barang" data-t="barang"><span class="bd" style="background:#6A3A8C;color:#fff" data-i="box"></span><span class="mt"><b>Barang</b><small id="mv2"></small></span><span class="mc" data-i="right"></span></a>
 <a class="mrow" href="#anggaran" data-t="anggaran"><span class="bd" style="background:#1E7A4C;color:#fff" data-i="pie"></span><span class="mt"><b>Anggaran</b><small id="mv3"></small></span><span class="mc" data-i="right"></span></a>
 </div>
 <div class="card mlist">
@@ -606,7 +606,7 @@ function render(){
   var m=curM();$("bln").value=m;$("mlbl").textContent=mshort(m);$("mlbl").setAttribute("aria-label",mlabel(m)+", kembali ke bulan ini");
   rOverview(m);rLedger(m);rBudget(m);rWallets(m);rCats();dbt();itm();
   $("mv1").textContent=$("wtot").textContent+" di "+S.wal.length+" dompet";
-  $("mv2").textContent=S.debt.length?"Hutang "+$("dh").textContent+" · Piutang "+$("dp").textContent:"Belum ada catatan";
+  var ub=S.items.filter(function(x){return!x.s});$("mv2").textContent=ub.length?ub.length+" belum terjual, modal "+$("ib1").textContent:"Belum ada barang";
   var by=spendBy(m,true),bl=0,bs=0;OUT.forEach(function(o){var l=S.bud[o[0]]||0;if(l&&o[0]!=="Tabungan"){bl+=l;bs+=by[o[0]]||0}});
   $("mv3").textContent=bl?(bl>=bs?"Sisa "+rp(bl-bs):"Lewat "+rp(bs-bl))+" dari "+rp(bl):"Belum ada batas bulanan"}
 var wn=function(id){var w=S.wal.filter(function(x){return x.id===id})[0];return w?w.name:"Dompet dihapus"};
@@ -663,7 +663,7 @@ var P={more:'<rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4"
 function ic(n){return'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(P[n]||P.tag)+"</svg>"}
 function badge(t){var c=t.t==="in"?"var(--inc)":t.t==="tf"?"var(--mut)":col(t.c);return'<span class="bd" style="--c:'+c+'">'+ic(t.t==="tf"?"swap":t.c)+"</span>"}
 Object.assign(P,{edit:'<path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>',dash:'<rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/>',gear:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',left:'<path d="M15 6l-6 6 6 6"/>',right:'<path d="M9 6l6 6-6 6"/>',search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',check:'<circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.5"/>',alert:'<path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.01"/>'});
-var TABS=["ringkasan","transaksi","anggaran","dompet","hutang","barang","lainnya","atur"],SUB=["dompet","hutang","anggaran","atur"],TT={lainnya:"Lainnya",barang:"Barang",ringkasan:"Ringkasan",transaksi:"Transaksi",anggaran:"Anggaran",dompet:"Dompet",hutang:"Hutang & piutang",atur:"Pengaturan"};
+var TABS=["ringkasan","transaksi","anggaran","dompet","hutang","barang","lainnya","atur"],SUB=["dompet","barang","anggaran","atur"],TT={lainnya:"Lainnya",barang:"Barang",ringkasan:"Ringkasan",transaksi:"Transaksi",anggaran:"Anggaran",dompet:"Dompet",hutang:"Hutang & piutang",atur:"Pengaturan"};
 function go(t){if(TABS.indexOf(t)<0||(t==="lainnya"&&window.innerWidth>=1024))t="ringkasan";
   document.querySelectorAll(".tab").forEach(function(e){e.classList.toggle("on",e.dataset.t===t)});
   document.querySelectorAll("#nav a[data-t],.sidefoot a[data-t],.top a[data-t]").forEach(function(a){if(a.dataset.t===t)a.setAttribute("aria-current","page");else if(a.classList.contains("mo")&&SUB.indexOf(t)>=0)a.setAttribute("aria-current","true");else a.removeAttribute("aria-current")});
