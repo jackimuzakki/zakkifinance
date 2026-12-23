@@ -200,7 +200,7 @@ input[type=color]{padding:2px;width:44px;min-height:36px;flex:none;cursor:pointe
 .logo{width:36px;height:36px;border-radius:10px;background:var(--ac);color:var(--onac);display:grid;place-items:center;flex:none}.logo svg{width:20px;height:20px}
 #lf h2{font-size:20px;margin-bottom:4px}#lf .note{margin:0 0 16px}#lf .btn{width:100%}#lf .reset{display:block;margin:14px auto 0}
 .locked .app,.locked .fab,.locked #sheet,.locked #toast{display:none}
-@media(min-width:480px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.k-main{grid-column:auto}.k-main .kv{font-size:20px}.lsum{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:480px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.k-main{grid-column:auto}.k-main .kv{font-size:20px}.lsum{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(min-width:720px){
   .lr,.lhd{grid-template-columns:34px minmax(0,1fr) 170px 150px 68px}.lr.nd{grid-template-columns:34px minmax(0,1fr) 170px 150px}
   .x.ed{display:inline-grid}
@@ -286,7 +286,6 @@ input[type=color]{padding:2px;width:44px;min-height:36px;flex:none;cursor:pointe
 <div class="hero"><div class="kl" id="k1l">Total saldo</div><div class="kv n" id="k1">Rp 0</div><div class="ks" id="k1s"></div><div class="wch" id="wch"></div></div>
 <div class="card kpi"><div class="kl">Pemasukan</div><div class="kv n in" id="k2">Rp 0</div><div class="ks" id="k2d"></div></div>
 <div class="card kpi"><div class="kl">Pengeluaran</div><div class="kv n ot" id="k3">Rp 0</div><div class="ks" id="k3d"></div></div>
-<div class="card kpi k-main"><div class="kl">Arus kas bersih</div><div class="kv n" id="k4">Rp 0</div><div class="ks" id="k4s"></div></div>
 </div>
 <div class="ov">
 <div class="oc">
@@ -485,8 +484,6 @@ function rOverview(m){
   $("gr").textContent=greet()+", "+(UNAME?UNAME.charAt(0).toUpperCase()+UNAME.slice(1):"");
   $("k2").textContent=rp(f.i);$("k2d").innerHTML=delta(f.i,pf.i,true);
   $("k3").textContent=rp(f.o);$("k3d").innerHTML=delta(f.o,pf.o,false);
-  var net=f.i-f.o;$("k4").textContent=sgn(net);$("k4").className="kv n"+(net<0?" ot":net>0?" in":"");
-  $("k4s").textContent=f.i>0?"Sisa "+Math.round(net/f.i*100)+"% dari pemasukan":"Belum ada pemasukan";
   var by=spendBy(m),tt=0,keys=Object.keys(by).filter(function(k){return by[k]>0}).sort(function(a,c){return by[c]-by[a]});
   keys.forEach(function(k){tt+=by[k]});
   $("cattot").textContent=tt?"Total "+rp(tt):"";
